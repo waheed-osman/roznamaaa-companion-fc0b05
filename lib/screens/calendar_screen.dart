@@ -18,6 +18,7 @@ class CalendarScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
+    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
       body: SafeArea(
@@ -34,8 +35,8 @@ class CalendarScreen extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 22,
-                          backgroundColor: AppTheme.primaryColor.withValues(alpha: 0.15),
-                          child: const Icon(Icons.person_rounded, color: AppTheme.primaryColor),
+                          backgroundColor: primaryColor.withValues(alpha: 0.15),
+                          child: Icon(Icons.person_rounded, color: primaryColor),
                         ),
                         const SizedBox(width: 12),
                         const Column(
@@ -149,7 +150,7 @@ class CalendarScreen extends StatelessWidget {
                             margin: const EdgeInsets.only(left: 10),
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: isCurrent ? AppTheme.primaryColor : Theme.of(context).cardColor,
+                              color: isCurrent ? primaryColor : Theme.of(context).cardColor,
                               borderRadius: BorderRadius.circular(AppTheme.cardRadius),
                               border: Border.all(
                                 color: isCurrent ? Colors.transparent : Colors.grey.withValues(alpha: 0.2),

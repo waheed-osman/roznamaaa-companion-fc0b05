@@ -9,6 +9,7 @@ class IslamicScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
+    final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
       body: SafeArea(
@@ -60,7 +61,7 @@ class IslamicScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(24),
                         child: Column(
                           children: [
-                            const Text('سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
+                            Text('سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
                             const SizedBox(height: 16),
                             Text('${provider.tasbihCount}', style: const TextStyle(fontSize: 48, fontWeight: FontWeight.w900)),
                             const SizedBox(height: 20),
@@ -95,10 +96,10 @@ class IslamicScreen extends StatelessWidget {
                       crossAxisSpacing: 12,
                       childAspectRatio: 2.2,
                       children: [
-                        _buildQuranCard(context, 'القرآن الكريم', Icons.menu_book_rounded),
-                        _buildQuranCard(context, 'أدعية وأذكار', Icons.favorite_rounded),
-                        _buildQuranCard(context, 'التفسير والعلوم', Icons.school_rounded),
-                        _buildQuranCard(context, 'تلاوات صوتية', Icons.headphones_rounded),
+                        _buildQuranCard(context, 'القرآن الكريم', Icons.menu_book_rounded, primaryColor),
+                        _buildQuranCard(context, 'أدعية وأذكار', Icons.favorite_rounded, primaryColor),
+                        _buildQuranCard(context, 'التفسير والعلوم', Icons.school_rounded, primaryColor),
+                        _buildQuranCard(context, 'تلاوات صوتية', Icons.headphones_rounded, primaryColor),
                       ],
                     ),
                     const SizedBox(height: 24),
@@ -113,7 +114,7 @@ class IslamicScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildQuranCard(BuildContext context, String title, IconData icon) {
+  Widget _buildQuranCard(BuildContext context, String title, IconData icon, Color primaryColor) {
     return Card(
       child: InkWell(
         onTap: () {
@@ -126,7 +127,7 @@ class IslamicScreen extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              Icon(icon, color: AppTheme.primaryColor, size: 24),
+              Icon(icon, color: primaryColor, size: 24),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
